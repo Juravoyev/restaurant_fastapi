@@ -1,8 +1,7 @@
 from database import Base
-from datetime import datetime
 from decimal import Decimal
 from typing import Optional, List
-from sqlalchemy import String, Integer, Boolean, Text, func, ForeignKey, Numeric, CHAR
+from sqlalchemy import String, Integer, Boolean, Text, ForeignKey, Numeric, CHAR
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
@@ -20,7 +19,7 @@ class MenuItem(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
-    price: Mapped[Decimal] = mapped_column(Numeric(12,2))
+    price: Mapped[Decimal] = mapped_column(Numeric(12,2), nullable=False)
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id", ondelete='CASCADE'))
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
@@ -34,7 +33,7 @@ class Order(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     address: Mapped[str] = mapped_column(String(100),nullable=False)
     total: Mapped[Decimal] = mapped_column(Numeric(12,2), nullable=False)
-    phone_number: Mapped[str] = mapped_column(CHAR(12), nullable=False)
+    phone_number: Mapped[str] = mapped_column(CHAR(15), nullable=False)
     status: Mapped[bool] = mapped_column(Boolean, default=False)
 
     order_items: Mapped[List["OrderItem"]] = relationship(back_populates="order", cascade="all, delete-orphan")
@@ -45,7 +44,7 @@ class OrderItem(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     menu_item_id: Mapped[int] = mapped_column(ForeignKey("menu_items.id", ondelete='CASCADE'))
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
-    total: Mapped[Decimal] = mapped_column(Numeric(12,2), nullable=False)
+    total: Mapped[Decimal] = mapped_column(Numeric(12,2))
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id", ondelete='CASCADE'))
 
 
